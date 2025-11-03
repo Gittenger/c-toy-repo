@@ -13,9 +13,9 @@ APP_BIN			:= $(BUILD_DIR)/app
 TEST_BIN		:= $(BUILD_DIR)/tests
 
 # Discover sources
-SRC		  := $(shell find src -name '*.c')
+SRC		  := $(shell find src -name '*.c') # deep recursive
 SRC_OBJ   := $(patsubst src/%.c,$(OBJ_DIR)/%.o,$(SRC))
-TEST_SRC  := $(wildcard tests/*.c)
+TEST_SRC  := $(wildcard tests/*.c) # flat
 TEST_OBJ  := $(patsubst tests/%.c,$(OBJ_DIR)/tests/%.o,$(TEST_SRC))
 
 # Default target: run tests
